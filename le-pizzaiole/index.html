@@ -93,6 +93,9 @@
 
     .detalhe-pizza svg { width: 120px; height: 120px; display: block; margin: 0 auto 12px; }
 
+    /* Porta escondida: o desenho da pizza é um botão sem cara de botão */
+    .porta-ajuda { display: block; margin: 0 auto; padding: 0; border: 0; background: none; cursor: pointer; }
+
     .botao-voltar {
       min-height: 48px;
       padding: 10px 22px;
@@ -181,25 +184,6 @@
     .servico p { margin: 4px 0 0; }
     .servico .contato { font-size: 1.6rem; font-weight: 800; color: var(--ajuda-destaque); }
 
-    /* Biblioteca dos tipos de violência: cada tipo é um botão que abre a sua tela */
-    .lista-tipos { list-style: none; padding: 0; margin: 16px 0; }
-    .tipo-botao {
-      display: block;
-      width: 100%;
-      text-align: left;
-      background: var(--ajuda-cartao);
-      border: 0;
-      border-radius: 16px;
-      padding: 16px 20px;
-      margin-bottom: 12px;
-      font: inherit;
-      font-weight: 700;
-      font-size: 1.1rem;
-      color: var(--ajuda-texto);
-      cursor: pointer;
-      box-shadow: 0 2px 8px rgba(42, 37, 64, 0.08);
-    }
-
     .rodape-ajuda {
       margin-top: 32px;
       font-size: 0.85rem;
@@ -258,7 +242,7 @@
     <footer class="rodape">Le Pizzaiole · Pizzaria de bairro</footer>
   </section>
 
-  <!-- TELA 2: Cardápio. Mostra as 4 pizzas. Tocar numa pizza abre a pizza (ou a ajuda). -->
+  <!-- TELA 2: Cardápio. Mostra as 8 pizzas. Tocar numa pizza abre a pizza escolhida. -->
   <section id="tela-cardapio" hidden>
     <header class="cabecalho"><p class="marca">Le Pizzaiole</p></header>
     <main class="conteudo">
@@ -267,37 +251,20 @@
     </main>
   </section>
 
-  <!-- TELA 3: Pizza escolhida (detalhe normal de uma pizza). Faz parte do disfarce. -->
+  <!-- TELA 3: Pizza escolhida (detalhe normal de uma pizza). Faz parte do disfarce.
+       Porta escondida: tocar no desenho da pizza abre a ajuda daquele sabor. -->
   <section id="tela-pizza" hidden>
     <header class="cabecalho"><p class="marca">Le Pizzaiole</p></header>
     <main class="conteudo detalhe-pizza">
-      <div id="pizza-desenho"></div>
+      <button id="pizza-desenho" class="porta-ajuda" type="button"></button>
       <h1 id="pizza-titulo"></h1>
       <p id="pizza-texto"></p>
       <button id="voltar-cardapio-1" class="botao-voltar" type="button">Voltar ao cardápio</button>
     </main>
   </section>
 
-  <!-- TELA 4: Ajuda escondida (biblioteca). Abre ao tocar na pizza Calabresa.
-       Mostra a lista dos tipos de violência; cada um abre a tela do tipo. -->
-  <section id="tela-ajuda" class="tela-ajuda" hidden>
-    <button class="botao-sair" type="button" data-sair>Sair agora</button>
-    <main class="ajuda-conteudo">
-      <h1 id="titulo-ajuda" tabindex="-1">Você não está sozinha</h1>
-      <p>Toque no tipo de violência para entender melhor e ver para quem ligar.</p>
-
-      <ul id="lista-tipos" class="lista-tipos"></ul>
-
-      <div class="botoes-ajuda">
-        <button id="ir-ligar" class="botao-ajuda" type="button">Ligar para ajuda</button>
-        <button id="ir-numeros" class="botao-ajuda" type="button">Ver todos os números</button>
-      </div>
-
-      <p class="rodape-ajuda">Protótipo escolar. Aponta para os canais oficiais e não guarda nenhum dado de quem acessa.</p>
-    </main>
-  </section>
-
-  <!-- TELA 4b: Tipo de violência escolhido na biblioteca (o que é, exemplos e números). -->
+  <!-- TELA 4: Ajuda escondida. Abre ao tocar no desenho de uma pizza.
+       Mostra o tipo de violência daquele sabor (o que é, exemplos e para quem ligar). -->
   <section id="tela-tipo" class="tela-ajuda" hidden>
     <button class="botao-sair" type="button" data-sair>Sair agora</button>
     <main class="ajuda-conteudo">
@@ -315,7 +282,8 @@
       <ul id="tipo-exemplos"></ul>
 
       <div class="botoes-ajuda">
-        <button id="ir-ligar-2" class="botao-ajuda" type="button">Ligar agora</button>
+        <button id="ir-ligar" class="botao-ajuda" type="button">Ligar agora</button>
+        <button id="ir-numeros" class="botao-ajuda" type="button">Ver todos os números</button>
         <button id="voltar-ajuda-3" class="botao-voltar-ajuda" type="button">← Voltar</button>
       </div>
 
@@ -335,7 +303,7 @@
     </main>
   </section>
 
-  <!-- TELA 6: Ligar. Abre ao tocar em "Finalizar pedido". Mostra 180 e 190 para ligar. -->
+  <!-- TELA 6: Ligar. Abre ao tocar em "Ligar agora". Mostra os números para ligar. -->
   <section id="tela-ligar" class="tela-ajuda" hidden>
     <button class="botao-sair" type="button" data-sair>Sair agora</button>
     <main class="ajuda-conteudo">
@@ -361,7 +329,7 @@
     ];
 
     // Tabela tipos_de_violencia: cada registro é um tipo que a pessoa pode consultar
-    // na ajuda. O campo "pizza" lembra qual pizza o grupo ligou a cada tipo.
+    // na ajuda. O campo "pizza" diz qual sabor do cardápio abre cada tipo.
     const tiposDeViolencia = [
       {
         pizza: "Calabresa", titulo: "Abuso físico",
@@ -414,16 +382,16 @@
     ];
 
     // Cardápio da pizzaria. É só informação da interface (o disfarce), não é o banco de dados.
-    // A pizza "Calabresa" tem ajuda: true, porque é a porta escondida para a ajuda.
+    // Tocar no desenho de qualquer pizza abre a ajuda do sabor (tabela tipos_de_violencia).
     const cardapio = [
-      { nome: "Calabresa", ingredientes: "Queijo, calabresa, orégano e cebola roxa", cobertura: "calabresa", ajuda: true },
-      { nome: "Frango com Catupiry", ingredientes: "Queijo, peito de frango, catupiry, orégano e adicional de milho", cobertura: "frango", ajuda: false },
-      { nome: "Quatro Queijos", ingredientes: "Muçarela, provolone, parmesão e catupiry", cobertura: "quatro_queijos", ajuda: false },
-      { nome: "Portuguesa", ingredientes: "Muçarela, presunto, ovos, cebola, azeitonas e orégano", cobertura: "portuguesa", ajuda: false },
-      { nome: "Margherita", ingredientes: "Muçarela, tomate e manjericão", cobertura: "margherita", ajuda: false },
-      { nome: "Mussarela", ingredientes: "Muçarela e orégano", cobertura: "mussarela", ajuda: false },
-      { nome: "Pepperoni", ingredientes: "Muçarela e pepperoni", cobertura: "pepperoni", ajuda: false },
-      { nome: "Chocolate com Morango", ingredientes: "Chocolate ao leite e morango (doce)", cobertura: "doce", ajuda: false }
+      { nome: "Calabresa", ingredientes: "Queijo, calabresa, orégano e cebola roxa", cobertura: "calabresa" },
+      { nome: "Frango com Catupiry", ingredientes: "Queijo, peito de frango, catupiry, orégano e adicional de milho", cobertura: "frango" },
+      { nome: "Quatro Queijos", ingredientes: "Muçarela, provolone, parmesão e catupiry", cobertura: "quatro_queijos" },
+      { nome: "Portuguesa", ingredientes: "Muçarela, presunto, ovos, cebola, azeitonas e orégano", cobertura: "portuguesa" },
+      { nome: "Margherita", ingredientes: "Muçarela, tomate e manjericão", cobertura: "margherita" },
+      { nome: "Mussarela", ingredientes: "Muçarela e orégano", cobertura: "mussarela" },
+      { nome: "Pepperoni", ingredientes: "Muçarela e pepperoni", cobertura: "pepperoni" },
+      { nome: "Chocolate com Morango", ingredientes: "Chocolate ao leite e morango (doce)", cobertura: "doce" }
     ];
 
     // Desenho de cada pizza em SVG (sem imagem da internet). A base é igual
@@ -573,13 +541,14 @@
       return contato.split(" ")[0];
     }
 
-    // Decide o que acontece ao tocar numa pizza do cardápio
-    function escolherPizza(pizza) {
-      // SE a pizza é a porta da ajuda, ENTÃO abre a ajuda; SENÃO mostra a pizza normal
-      if (pizza.ajuda) {
-        mostrarAjuda();
-      } else {
-        mostrarPizza(pizza);
+    // Busca o tipo de violência ligado a um sabor de pizza
+    // SELECT titulo, oQueE, exemplos, ligar FROM tipos_de_violencia WHERE pizza = 'Margherita'
+    function buscarTipoDaPizza(nomeDaPizza) {
+      for (const tipo of tiposDeViolencia) {
+        // SE o tipo é deste sabor, ENTÃO é ele que a gente quer
+        if (tipo.pizza === nomeDaPizza) {
+          return tipo;
+        }
       }
     }
 
@@ -589,11 +558,14 @@
       inicio: document.getElementById("tela-inicio"),
       cardapio: document.getElementById("tela-cardapio"),
       pizza: document.getElementById("tela-pizza"),
-      ajuda: document.getElementById("tela-ajuda"),
       tipo: document.getElementById("tela-tipo"),
       numeros: document.getElementById("tela-numeros"),
       ligar: document.getElementById("tela-ligar")
     };
+
+    // Lembra qual pizza e qual tipo estão abertos, para os botões "Voltar"
+    let pizzaAtual = null;
+    let tipoAtual = null;
 
     // Esconde todas as telas e mostra só a escolhida, sempre no topo da página.
     // A troca não muda o endereço nem o histórico: a ajuda não deixa rastro no navegador.
@@ -608,17 +580,15 @@
     function mostrarInicio() { mostrarTela("inicio"); }
     function mostrarCardapio() { mostrarTela("cardapio"); }
 
-    // Mostra o detalhe de uma pizza normal (nome e ingredientes)
+    // Mostra o detalhe de uma pizza (desenho, nome e ingredientes)
     function mostrarPizza(pizza) {
-      document.getElementById("pizza-desenho").innerHTML = desenhoPizza(pizza.cobertura);
+      pizzaAtual = pizza;
+      const desenho = document.getElementById("pizza-desenho");
+      desenho.innerHTML = desenhoPizza(pizza.cobertura);
+      desenho.setAttribute("aria-label", "Desenho da pizza " + pizza.nome);
       document.getElementById("pizza-titulo").textContent = pizza.nome;
       document.getElementById("pizza-texto").textContent = pizza.ingredientes;
       mostrarTela("pizza");
-    }
-
-    function mostrarAjuda() {
-      mostrarTela("ajuda");
-      document.getElementById("titulo-ajuda").focus();
     }
 
     function mostrarNumeros() {
@@ -633,6 +603,7 @@
 
     // Mostra a tela de um tipo de violência (o que é, exemplos e para quem ligar)
     function mostrarTipo(tipo) {
+      tipoAtual = tipo;
       document.getElementById("titulo-tipo").textContent = tipo.titulo;
       document.getElementById("tipo-ligar").textContent = tipo.ligar;
       document.getElementById("tipo-oque").textContent = tipo.oQueE;
@@ -650,6 +621,15 @@
       document.getElementById("titulo-tipo").focus();
     }
 
+    // Porta escondida: abre a ajuda do sabor da pizza que está na tela
+    function abrirAjudaDaPizza() {
+      mostrarTipo(buscarTipoDaPizza(pizzaAtual.nome));
+    }
+
+    // Os botões "Voltar" da ajuda usam a pizza e o tipo que estavam abertos
+    function voltarParaTipo() { mostrarTipo(tipoAtual); }
+    function voltarParaPizza() { mostrarPizza(pizzaAtual); }
+
     // Monta um botão para cada pizza do cardápio
     function montarCardapio() {
       const lista = document.getElementById("lista-pizzas");
@@ -664,25 +644,7 @@
           '<p class="pizza-nome">' + pizza.nome + '</p>' +
           '<p class="pizza-ingredientes">' + pizza.ingredientes + '</p>' +
           '</div>';
-        botao.addEventListener("click", function () { escolherPizza(pizza); });
-
-        item.append(botao);
-        lista.append(item);
-      }
-    }
-
-    // Monta a lista de tipos de violência dentro da ajuda (um botão para cada tipo)
-    // SELECT titulo FROM tipos_de_violencia
-    function montarBiblioteca() {
-      const lista = document.getElementById("lista-tipos");
-      for (const tipo of tiposDeViolencia) {
-        const item = document.createElement("li");
-
-        const botao = document.createElement("button");
-        botao.className = "tipo-botao";
-        botao.type = "button";
-        botao.textContent = tipo.titulo;
-        botao.addEventListener("click", function () { mostrarTipo(tipo); });
+        botao.addEventListener("click", function () { mostrarPizza(pizza); });
 
         item.append(botao);
         lista.append(item);
@@ -739,17 +701,17 @@
     document.getElementById("ir-cardapio").addEventListener("click", mostrarCardapio);
     document.getElementById("voltar-cardapio-1").addEventListener("click", mostrarCardapio);
 
-    // Botões de dentro da ajuda (a biblioteca de tipos)
+    // Porta escondida: tocar no desenho da pizza abre a ajuda daquele sabor
+    document.getElementById("pizza-desenho").addEventListener("click", abrirAjudaDaPizza);
+
+    // Botões da tela do tipo de violência
     document.getElementById("ir-ligar").addEventListener("click", mostrarLigar);
     document.getElementById("ir-numeros").addEventListener("click", mostrarNumeros);
+    document.getElementById("voltar-ajuda-3").addEventListener("click", voltarParaPizza);
 
-    // Botão de ligar dentro da tela de um tipo
-    document.getElementById("ir-ligar-2").addEventListener("click", mostrarLigar);
-
-    // Setas de voltar: voltam para a biblioteca (a ajuda)
-    document.getElementById("voltar-ajuda-1").addEventListener("click", mostrarAjuda);
-    document.getElementById("voltar-ajuda-2").addEventListener("click", mostrarAjuda);
-    document.getElementById("voltar-ajuda-3").addEventListener("click", mostrarAjuda);
+    // Setas de voltar dos Números e do Ligar: voltam para o tipo que estava aberto
+    document.getElementById("voltar-ajuda-1").addEventListener("click", voltarParaTipo);
+    document.getElementById("voltar-ajuda-2").addEventListener("click", voltarParaTipo);
 
     // "Sair agora": qualquer um dos botões volta na hora para a pizzaria
     for (const botao of document.querySelectorAll("[data-sair]")) {
@@ -761,7 +723,6 @@
     window.addEventListener("pagehide", mostrarInicio);
 
     montarCardapio();
-    montarBiblioteca();
     montarNumeros();
     montarLigar();
   </script>
