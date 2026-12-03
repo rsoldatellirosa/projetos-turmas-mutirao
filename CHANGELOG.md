@@ -2,6 +2,10 @@
 
 Registro das últimas mudanças no site dos projetos. O endereço de cada app é fixo; republicar um app no mesmo endereço atualiza o que o QR Code dos alunos mostra, sem precisar gerar QR novo.
 
+## 2026-12-03
+
+- **Le Pizzaiole (`le-pizzaiole/`):** publicada a v0.5, a pedido do grupo: cada sabor de pizza leva ao seu próprio tipo de violência, com explicações e canais oficiais de ajuda. O PWA foi reconvertido. [Commit da v0.5](https://github.com/rsoldatellirosa/projetos-turmas-mutirao/commit/d11988ca53e7619d5e4e2a7658d6c918245d67d4)
+
 ## 2026-11-27
 
 - **GameData (gamedata/):** publicada a v0.3 com tela de introdução, oito jogos novos, busca e filtros. [Commit da v0.3](https://github.com/rsoldatellirosa/projetos-turmas-mutirao/commit/299cbb46bc86052fb8b105d656c1d8f2cd0f6d8f)
